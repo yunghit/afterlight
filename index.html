@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#161712">
+  <meta name="description" content="Afterlight is an offline-friendly campus outage bulletin prototype.">
+  <title>Afterlight · Campus outage bulletin</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./board.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to bulletin</a>
+  <header class="bar">
+    <a class="brand" href="./" aria-label="Afterlight home"><span aria-hidden="true">◩</span> AFTERLIGHT</a>
+    <p id="connection" class="connection" role="status">Checking connection</p>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <h1 id="title">Campus outage bulletin<span>.</span></h1>
+        <p class="summary">See which services are affected and read the last verified update, even after your connection drops.</p>
+        <button class="primary" id="open-report" type="button">Log an outage <span aria-hidden="true">↗</span></button>
+      </div>
+      <div class="readout" aria-label="Latest verified bulletin">
+        <div class="readout-top"><span>VERIFIED UPDATE</span><time datetime="2026-12-04T19:20:00+02:00">19:20 CAT</time></div>
+        <div class="signal" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <h2>One service disrupted</h2>
+        <p>North Residence lost power. The library and campus Wi-Fi are operating.</p>
+        <p class="date">Sample data · 4 December 2026</p>
+      </div>
+    </section>
+    <section class="services" aria-labelledby="services-title">
+      <h2 class="section-title" id="services-title">Campus services</h2>
+      <ul class="service-list">
+        <li><span>North Residence</span><strong class="down"><i aria-hidden="true"></i> Disrupted</strong></li>
+        <li><span>Campus Wi-Fi</span><strong><i aria-hidden="true"></i> Operating</strong></li>
+        <li><span>Library</span><strong><i aria-hidden="true"></i> Operating</strong></li>
+      </ul>
+    </section>
+    <section class="bulletin" aria-labelledby="bulletin-title">
+      <div class="bulletin-head">
+        <h2 class="section-title" id="bulletin-title">Bulletin</h2>
+        <div class="filters" role="group" aria-label="Filter bulletin">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="verified" aria-pressed="false">Verified</button>
+          <button type="button" data-filter="report" aria-pressed="false">My reports</button>
+        </div>
+      </div>
+      <ol class="feed" id="feed" aria-live="polite"></ol>
+      <p id="notice" class="notice" aria-live="polite" hidden></p>
+    </section>
+  </main>
+  <footer>Prototype with sample data. Reports stay on this device.</footer>
+  <dialog id="report" aria-labelledby="report-title">
+    <form id="report-form">
+      <div class="dialog-head"><h2 id="report-title">Log an outage</h2><button type="button" id="close-report" aria-label="Close report form">×</button></div>
+      <label for="location">Location</label>
+      <input id="location" name="location" maxlength="60" required autocomplete="off" placeholder="North Residence, block B" autofocus>
+      <label for="service">Affected service</label>
+      <select id="service" name="service" required>
+        <option value="">Choose a service</option><option>Power</option><option>Wi-Fi</option><option>Water</option><option>Other</option>
+      </select>
+      <label for="detail">What happened?</label>
+      <textarea id="detail" name="detail" maxlength="240" rows="3" required></textarea>
+      <p id="form-error" class="notice" role="alert" hidden></p>
+      <button class="primary" type="submit">Save to this device <span aria-hidden="true">↗</span></button>
+    </form>
+  </dialog>
+</body>
+</html>
